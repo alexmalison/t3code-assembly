@@ -3,21 +3,9 @@
 # replay uses the pair directories, verification uses the lock tree.
 [[resolution]]
 entry = "t3code/main/about-assembly-build"
-hash = "090f8c5d33037f48608c98900e9e25d25aad1955"
-paths = ["apps/mobile/src/i18n/translations/ja.json"]
-recorded = "2026-12-14T07:05:50.273176746+00:00"
-
-[[resolution]]
-entry = "t3code/main/about-assembly-build"
-hash = "0b7ebad6fb5bdf6cbccffb6525d9c4d95176a1d6"
+hash = "1a0bc1bda51bbafca5114a2921685c59e68086da"
 paths = ["apps/mobile/src/i18n/translations/ko.json"]
-recorded = "2026-12-14T07:05:50.273178571+00:00"
-
-[[resolution]]
-entry = "t3code/main/about-assembly-build"
-hash = "0db9d79922e4ee73999cfb42567c56b8437618d6"
-paths = ["apps/mobile/src/i18n/translations/fr.json"]
-recorded = "2026-12-14T07:05:50.273178955+00:00"
+recorded = "2026-12-14T09:08:03.562547529+00:00"
 
 [[resolution]]
 entry = "t3code/main/about-assembly-build"
@@ -33,6 +21,18 @@ recorded = "2026-12-14T07:05:50.273179276+00:00"
 
 [[resolution]]
 entry = "t3code/main/about-assembly-build"
+hash = "27ca3152a908640a3c566f05784535018fe2985a"
+paths = ["apps/mobile/src/i18n/translations/pl.json"]
+recorded = "2026-12-14T09:08:03.562549359+00:00"
+
+[[resolution]]
+entry = "t3code/main/about-assembly-build"
+hash = "2cfb37aedee4be7e8b97c1a03cbc4a2bfceb4a65"
+paths = ["apps/mobile/src/i18n/translations/ja.json"]
+recorded = "2026-12-14T09:08:03.562549747+00:00"
+
+[[resolution]]
+entry = "t3code/main/about-assembly-build"
 hash = "2fac3bb3325dc4198ad5c7cf6a07e3daaf28a04b"
 paths = ["apps/web/src/i18n/translations/ko.json"]
 recorded = "2026-12-14T07:05:50.273179532+00:00"
@@ -45,27 +45,39 @@ recorded = "2026-12-14T07:05:50.273179879+00:00"
 
 [[resolution]]
 entry = "t3code/main/about-assembly-build"
-hash = "30494459cc0dc9818833d9384bfe9bc520bb8add"
-paths = ["apps/mobile/src/i18n/translations/pl.json"]
-recorded = "2026-12-14T07:05:50.273180039+00:00"
-
-[[resolution]]
-entry = "t3code/main/about-assembly-build"
 hash = "414bdc3b833d9a2da52e1c036ec23029663c219c"
 paths = ["apps/web/src/i18n/translations/ru.json"]
 recorded = "2026-12-14T07:05:50.273180201+00:00"
 
 [[resolution]]
 entry = "t3code/main/about-assembly-build"
-hash = "4ab40aaf01c73c11663e507de67d79db59e1e0f3"
-paths = ["apps/mobile/src/i18n/translations/ru.json"]
-recorded = "2026-12-14T07:05:50.273180611+00:00"
+hash = "48349bd0b673edb43a262e6beb6769ffde2c52c7"
+paths = ["apps/mobile/src/i18n/translations/en.json"]
+recorded = "2026-12-14T09:08:03.562550019+00:00"
 
 [[resolution]]
 entry = "t3code/main/about-assembly-build"
-hash = "50c200369b05f3959b855c1d274b7b8804add3d8"
+hash = "4892391f4b7709c52b261aeba3e135bb4bd95b42"
 paths = ["apps/mobile/src/i18n/translations/zh.json"]
-recorded = "2026-12-14T07:05:50.273180893+00:00"
+recorded = "2026-12-14T09:08:03.562550245+00:00"
+
+[[resolution]]
+entry = "t3code/main/about-assembly-build"
+hash = "646a204a6398cb7fe04c878e076fed07f15e7b69"
+paths = ["apps/mobile/src/i18n/translations/sv.json"]
+recorded = "2026-12-14T09:08:03.562550433+00:00"
+
+[[resolution]]
+entry = "t3code/main/about-assembly-build"
+hash = "75673936208f5b59800a18266d87c904a4ee49b2"
+paths = ["apps/mobile/src/i18n/translations/es.json"]
+recorded = "2026-12-14T09:08:03.562550656+00:00"
+
+[[resolution]]
+entry = "t3code/main/about-assembly-build"
+hash = "7906712d385967b3977fbff7b9517c37503e1b67"
+paths = ["apps/mobile/src/i18n/translations/de.json"]
+recorded = "2026-12-14T09:08:03.562550941+00:00"
 
 [[resolution]]
 entry = "t3code/main/about-assembly-build"
@@ -99,39 +111,27 @@ recorded = "2026-12-14T07:05:50.273182119+00:00"
 
 [[resolution]]
 entry = "t3code/main/about-assembly-build"
-hash = "b14558abba6d863fe9b34d7e843559e7d31631f5"
-paths = ["apps/mobile/src/i18n/translations/sv.json"]
-recorded = "2026-12-14T07:05:50.273182317+00:00"
+hash = "a3b405fa4e3288cbe82a1473861e6528dba0252a"
+paths = ["apps/mobile/src/i18n/translations/pt-BR.json"]
+recorded = "2026-12-14T09:08:03.562551110+00:00"
 
 [[resolution]]
 entry = "t3code/main/about-assembly-build"
-hash = "ba75960a47f0438e7f7c943402249406524a84d3"
-paths = ["apps/mobile/src/i18n/translations/es.json"]
-recorded = "2026-12-14T07:05:50.273182553+00:00"
+hash = "a52cc78ef2767b1a2720919abd5444f01b6964c2"
+paths = ["apps/mobile/src/i18n/translations/ru.json"]
+recorded = "2026-12-14T09:08:03.562551311+00:00"
 
 [[resolution]]
 entry = "t3code/main/about-assembly-build"
-hash = "bb43c76ad59d6c15878aabd0a97685c684dc09ea"
-paths = ["apps/mobile/src/i18n/translations/en.json"]
-recorded = "2026-12-14T07:05:50.273182828+00:00"
+hash = "a883de8fe0fe92b6095f62cf055b04275fe978af"
+paths = ["apps/mobile/src/i18n/translations/fr.json"]
+recorded = "2026-12-14T09:08:03.562551537+00:00"
 
 [[resolution]]
 entry = "t3code/main/about-assembly-build"
 hash = "c22bbda2f4473096b66d63e15a19ba730136ded3"
 paths = ["apps/web/src/i18n/translations/es.json"]
 recorded = "2026-12-14T07:05:50.273183021+00:00"
-
-[[resolution]]
-entry = "t3code/main/about-assembly-build"
-hash = "dd5745b87d65fa28456d0dfe509f98fbf9288804"
-paths = ["apps/mobile/src/i18n/translations/pt-BR.json"]
-recorded = "2026-12-14T07:05:50.273183244+00:00"
-
-[[resolution]]
-entry = "t3code/main/about-assembly-build"
-hash = "ead6c583780101a5bc75acf54bf9fdacab8e2201"
-paths = ["apps/mobile/src/i18n/translations/de.json"]
-recorded = "2026-12-14T07:05:50.273183474+00:00"
 
 [[resolution]]
 entry = "t3code/main/about-assembly-build"
@@ -489,75 +489,141 @@ recorded = "2026-12-14T07:05:29.833545411+00:00"
 
 [[resolution]]
 entry = "t3code/main/eva-extension"
-hash = "42e9261f6766b325ac6ae6fa6aa0831ea8b82869"
-paths = ["apps/mobile/src/i18n/translations/ko.json"]
-recorded = "2026-12-14T07:05:16.624552998+00:00"
-
-[[resolution]]
-entry = "t3code/main/eva-extension"
-hash = "52716953bce350d67a92f1e1d8a51f4960a89df8"
-paths = ["apps/mobile/src/i18n/translations/pt-BR.json"]
-recorded = "2026-12-14T07:05:16.624554608+00:00"
-
-[[resolution]]
-entry = "t3code/main/eva-extension"
-hash = "5b3506698b9ef138e02f7d42c95378bfb82159e7"
+hash = "176cb478bc3e5af12a07b7dde0324c65cc25e52f"
 paths = ["apps/mobile/src/i18n/translations/ru.json"]
-recorded = "2026-12-14T07:05:16.624555003+00:00"
+recorded = "2026-12-14T09:07:56.442613490+00:00"
 
 [[resolution]]
 entry = "t3code/main/eva-extension"
-hash = "5cf15c0ef3d977ed2f76fdf5aa533e8b2b1a3f78"
-paths = ["apps/mobile/src/i18n/translations/zh.json"]
-recorded = "2026-12-14T07:05:16.624555283+00:00"
-
-[[resolution]]
-entry = "t3code/main/eva-extension"
-hash = "5db3b749ba75c6cde85e1f1b35fd5f1995249c02"
-paths = ["apps/mobile/src/i18n/translations/de.json"]
-recorded = "2026-12-14T07:05:16.624555478+00:00"
-
-[[resolution]]
-entry = "t3code/main/eva-extension"
-hash = "bef753cf3810df8da917a2f2d614ead7810c6d45"
-paths = ["apps/mobile/src/i18n/translations/pl.json"]
-recorded = "2026-12-14T07:05:16.624555692+00:00"
-
-[[resolution]]
-entry = "t3code/main/eva-extension"
-hash = "c4ebd3ceeb022d9c179b1f831dc620b1e06c73c6"
-paths = ["apps/mobile/src/i18n/translations/fr.json"]
-recorded = "2026-12-14T07:05:16.624555863+00:00"
-
-[[resolution]]
-entry = "t3code/main/eva-extension"
-hash = "d3962e162bd6a8e89393fe0ac84255ba2f031ac0"
-paths = ["apps/mobile/src/i18n/translations/es.json"]
-recorded = "2026-12-14T07:05:16.624556026+00:00"
-
-[[resolution]]
-entry = "t3code/main/eva-extension"
-hash = "dbfc3a71a77382748d09476dfbd0d547c71b049a"
+hash = "1a0be9f96de17226a74e829dc14cdd13dc07b9c0"
 paths = ["apps/mobile/src/i18n/translations/en.json"]
-recorded = "2026-12-14T07:05:16.624556247+00:00"
+recorded = "2026-12-14T09:07:56.442615523+00:00"
 
 [[resolution]]
 entry = "t3code/main/eva-extension"
-hash = "ebd9915142c520fd6948381a895bff7b875f0c19"
-paths = ["apps/mobile/src/i18n/translations/ja.json"]
-recorded = "2026-12-14T07:05:16.624556420+00:00"
+hash = "5287d978bd9dce0979651b4aaac95c97b3e3a640"
+paths = ["apps/mobile/src/i18n/translations/fr.json"]
+recorded = "2026-12-14T09:07:56.442616063+00:00"
 
 [[resolution]]
 entry = "t3code/main/eva-extension"
-hash = "f3651595f44670e50d7d7d0f553d4da6a80a8035"
+hash = "6dd12a96388d47ec7a96ce2718de3a6707c552a8"
+paths = ["apps/mobile/src/i18n/translations/de.json"]
+recorded = "2026-12-14T09:07:56.442616271+00:00"
+
+[[resolution]]
+entry = "t3code/main/eva-extension"
+hash = "77583af1dae83bf05260131b2da3c939d7656297"
 paths = ["apps/mobile/src/i18n/translations/sv.json"]
-recorded = "2026-12-14T07:05:16.624556629+00:00"
+recorded = "2026-12-14T09:07:56.442616590+00:00"
+
+[[resolution]]
+entry = "t3code/main/eva-extension"
+hash = "8e3305f907b901aee5fbc27c3765a81c833a05b4"
+paths = ["apps/mobile/src/i18n/translations/zh.json"]
+recorded = "2026-12-14T09:07:56.442616748+00:00"
+
+[[resolution]]
+entry = "t3code/main/eva-extension"
+hash = "b1aeccf1985f37669094f718714954f33a2ab46f"
+paths = ["apps/mobile/src/i18n/translations/pl.json"]
+recorded = "2026-12-14T09:07:56.442616945+00:00"
+
+[[resolution]]
+entry = "t3code/main/eva-extension"
+hash = "c69ee3ae6d1742e80be714ade4f2099bfffa4171"
+paths = ["apps/mobile/src/i18n/translations/es.json"]
+recorded = "2026-12-14T09:07:56.442617122+00:00"
+
+[[resolution]]
+entry = "t3code/main/eva-extension"
+hash = "dcec1f0776a8668ef7dd8a1a935aa48a52832cc9"
+paths = ["apps/mobile/src/i18n/translations/ja.json"]
+recorded = "2026-12-14T09:07:56.442617393+00:00"
+
+[[resolution]]
+entry = "t3code/main/eva-extension"
+hash = "f0e25aee8d1e2669ef0c9435796c65544d90114f"
+paths = ["apps/mobile/src/i18n/translations/ko.json"]
+recorded = "2026-12-14T09:07:56.442617598+00:00"
+
+[[resolution]]
+entry = "t3code/main/eva-extension"
+hash = "f1d15fbfbabd9d7641b2b76b8a1cf25e423bd325"
+paths = ["apps/mobile/src/i18n/translations/pt-BR.json"]
+recorded = "2026-12-14T09:07:56.442617817+00:00"
 
 [[resolution]]
 entry = "t3code/main/eva-extension"
 hash = "fe3ec5f22778d6f29373f8a3f6095a1d6e0aef8d"
 paths = ["apps/mobile/src/features/settings/SettingsProjectGroupingRouteScreen.tsx"]
 recorded = "2026-11-17T01:43:52.695623821+00:00"
+
+[[resolution]]
+entry = "t3code/main/live-voice"
+hash = "0a2042ec29b60c4d63eca021e8a6bd3d60cb9136"
+paths = ["apps/mobile/src/i18n/translations/ja.json"]
+recorded = "2026-12-14T09:07:25.384809722+00:00"
+
+[[resolution]]
+entry = "t3code/main/live-voice"
+hash = "115867a0734928d7bce51a446d0907ba1a10a22d"
+paths = ["apps/mobile/src/i18n/translations/de.json"]
+recorded = "2026-12-14T09:07:25.384811554+00:00"
+
+[[resolution]]
+entry = "t3code/main/live-voice"
+hash = "1ad103ac103eefb06404f7e8b2dcec9de277b763"
+paths = ["apps/mobile/src/i18n/translations/es.json"]
+recorded = "2026-12-14T09:07:25.384812074+00:00"
+
+[[resolution]]
+entry = "t3code/main/live-voice"
+hash = "1ff3953380bd85f743ffd4361f9181f7093648f4"
+paths = ["apps/mobile/src/i18n/translations/ru.json"]
+recorded = "2026-12-14T09:07:25.384812281+00:00"
+
+[[resolution]]
+entry = "t3code/main/live-voice"
+hash = "76b3b9a48b04f3904fb7d3d8b54a265451497ec2"
+paths = ["apps/mobile/src/i18n/translations/ko.json"]
+recorded = "2026-12-14T09:07:25.384812527+00:00"
+
+[[resolution]]
+entry = "t3code/main/live-voice"
+hash = "82fc64d56503d1c2814d7c524ce3771cd579e686"
+paths = ["apps/mobile/src/i18n/translations/pt-BR.json"]
+recorded = "2026-12-14T09:07:25.384812820+00:00"
+
+[[resolution]]
+entry = "t3code/main/live-voice"
+hash = "838f00e535cee232ccb3b27f41f6047aedb07a05"
+paths = ["apps/mobile/src/i18n/translations/zh.json"]
+recorded = "2026-12-14T09:07:25.384813029+00:00"
+
+[[resolution]]
+entry = "t3code/main/live-voice"
+hash = "9bce77f69ce51a2586d53577705566d431142452"
+paths = ["apps/mobile/src/i18n/translations/fr.json"]
+recorded = "2026-12-14T09:07:25.384813204+00:00"
+
+[[resolution]]
+entry = "t3code/main/live-voice"
+hash = "b7c5095de4566244c783c59837584e84c6cdeb4d"
+paths = ["apps/mobile/src/i18n/translations/pl.json"]
+recorded = "2026-12-14T09:07:25.384813409+00:00"
+
+[[resolution]]
+entry = "t3code/main/live-voice"
+hash = "e6a30484d4424d54d39e05aecbd536202e9e2104"
+paths = ["apps/mobile/src/i18n/translations/en.json"]
+recorded = "2026-12-14T09:07:25.384813577+00:00"
+
+[[resolution]]
+entry = "t3code/main/live-voice"
+hash = "e82d69a985e8e18688b294fa964c70c738f111ec"
+paths = ["apps/mobile/src/i18n/translations/sv.json"]
+recorded = "2026-12-14T09:07:25.384813838+00:00"
 
 [[resolution]]
 entry = "t3code/main/managed-fleet"
