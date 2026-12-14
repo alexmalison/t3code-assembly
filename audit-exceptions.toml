@@ -88,9 +88,9 @@ reason = "usage-host-accounts extends USAGE_DIMENSIONS and RowFields with host/a
 
 [[exception]]
 entry = "t3code/main/usage-chart-provider-toggle"
-missing_count = 8
-missing_sha256 = "9ca3fd05d3046e58faa16cac7cf9f032eaef55d58c3f689e09cf16373a53c9fd"
-reason = "Inherited from usage-breakdowns through this stacked branch: the six lines usage-host-accounts replaces when it adds host/account to USAGE_DIMENSIONS and RowFields, source attribution to merged entries, account series-name disambiguation, and host/account to the saved-view test. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default. The chart-scale test passes the cost precision explicitly."
+missing_count = 7
+missing_sha256 = "d06687063be1aa3ca4307a82d9d7dfbbfaf9ff6d740d08d337b6b6f117aa7d12"
+reason = "Inherited from usage-breakdowns through this stacked branch: the six lines usage-host-accounts replaces when it adds host/account to USAGE_DIMENSIONS and RowFields, source attribution to merged entries, account series-name disambiguation, and host/account to the saved-view test. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default."
 
 [[exception]]
 entry = "t3code/main/mobile-settings-feed"
@@ -100,15 +100,15 @@ reason = "Inherited unchanged from mobile-tailscale-fleet, which this branch is 
 
 [[exception]]
 entry = "t3code/main/usage-host-accounts"
-missing_count = 3
-missing_sha256 = "4fa0ba5ec83df328ffab972b4ff37bd9701462da004fbc6313cdc86758afc073"
-reason = "Inherited from usage-breakdowns through this stacked branch: usage-chart-provider-toggle passes the chart `plottedSeries` (the series without toggled-off providers) in place of `series={chartSeries}`; the breakdown table still receives chartSeries. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default. The chart-scale test passes the cost precision explicitly."
+missing_count = 2
+missing_sha256 = "9567bd29519533f9c398ab32d589b19e20f066b2269e6b55faefcfa9bab1ee99"
+reason = "Inherited from usage-breakdowns through this stacked branch: usage-chart-provider-toggle passes the chart `plottedSeries` (the series without toggled-off providers) in place of `series={chartSeries}`; the breakdown table still receives chartSeries. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default."
 
 [[exception]]
 entry = "t3code/main/mobile-usage-breakdowns"
-missing_count = 4
-missing_sha256 = "ad66ec3b276fed07d10f4d0a954509dce4fcb1e1321690ac73c77f43c5f41e40"
-reason = "Inherited from usage-breakdowns through usage-host-accounts, which this branch is stacked on: usage-chart-provider-toggle passes the web chart `plottedSeries` in place of `series={chartSeries}`. The chart-scale test passes the cost precision explicitly. Legacy Grok transcript attribution reads the provider instance ID from the settings map key, and omits the optional refreshing flag after a completed read."
+missing_count = 1
+missing_sha256 = "ab7d5b30316403699e94353f4d99aa59af38b8b407b79c5972c6ee23e8b6dde1"
+reason = "Inherited from usage-breakdowns through usage-host-accounts, which this branch is stacked on: usage-chart-provider-toggle passes the web chart `plottedSeries` in place of `series={chartSeries}`."
 
 [[exception]]
 entry = "t3code/main/managed-peer-links"
@@ -133,12 +133,6 @@ entry = "t3code/main/mobile-usage-summary-cache"
 missing_count = 1
 missing_sha256 = "8f509692738fe46432bf56982cb9456d3c2b5c387ccb46f98aa6566a25635a1c"
 reason = "Inherited from usage-summary-cache, which this branch carries: the final i18n fixup's formatter wraps the web usage atom's one-line m(msg(\"This environment is not connected. Totals include its last reported usage.\")) across lines with the same message."
-
-[[exception]]
-entry = "t3code/main/environment-groups"
-missing_count = 1
-missing_sha256 = "bc175745d9c06bf83c3f5bec4ddc3839c736b4a57f20a7a2244fb0868a500e86"
-reason = "The final i18n fixup runs the formatter over apps/web/src/state/threads.ts, which wraps environmentIdsAtom: createLocalKeepAliveEnvironmentIdsAtom(environmentCatalog.unfilteredCatalogValueAtom) across lines; the argument is unchanged."
 
 [[exception]]
 entry = "t3code/main/sidebar-one-time-schedules"
