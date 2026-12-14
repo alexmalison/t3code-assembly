@@ -25,10 +25,10 @@
       "t3code/main/fdroid-distribution": "564a4c0dd3b0a8e2ddc2037084a137d4f76ab439",
       "t3code/main/live-voice": "f342630d66d55ba525c09f4e3cc36551151ee7ba",
       "t3code/main/managed-fleet": "057cddb4d317d10b439ffce6f4d7eec5c5a7e9a3",
-      "t3code/main/managed-peer-links": "ceda910edf2c3bf7b45a59abb84c3ae7040ff3be",
+      "t3code/main/managed-peer-links": "8a9d286f272b245a1264f25a289f04c2d59b0188",
       "t3code/main/migration-schema-repair": "5fde5950f72b5f53f5ad6e9cdd0926c5b52a52bb",
-      "t3code/main/mobile-settings-feed": "fdae7cf62236f7cfbd2c4888347e7bdcaa27faee",
-      "t3code/main/mobile-tailscale-fleet": "a1586a0b6bb96fa146aac95c545d3d1eb1cf2df3",
+      "t3code/main/mobile-settings-feed": "bf177cfa385e9c90f00159d5ca78d71d86fb35ea",
+      "t3code/main/mobile-tailscale-fleet": "5180e4451668cbe4c3bb7c6b127b7ab748e145c3",
       "t3code/main/mobile-usage-breakdowns": "f436147518d2d5e881a3fdf16fe0ec06aa41b112",
       "t3code/main/mobile-usage-summary-cache": "fec11540d6ce725271645684bf0b92f26e5f510f",
       "t3code/main/pr-4257": "dddd89ba6b8aa44cb48a39d831caf0084f6dc086",
@@ -69,13 +69,13 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-14T07:06:00.350768039+00:00",
+    "generated": "2026-12-14T07:28:39.354519440+00:00",
     "base": "a6548bca90277ec642fbdfddb71a0d1c64b927c4",
-    "commit": "3963786a51a648e025ec6a80803c3377197f358a",
-    "pre_provenance_commit": "baf4fb808c50e4e35d10a44da06dc75ebb43c483",
-    "tree": "d9574e66517df82f76424994dc453deb02a34fb8",
-    "built_tree": "06d63c2c3a16f34e68f8924412c48934b6dbaa1d",
-    "previous_tree": "2be768287496f16c33ecf47e5fa71d1c180dadfe",
+    "commit": "f8638b29d390a7e4f3f541f0e6fa3e43b44f7f91",
+    "pre_provenance_commit": "c6da0b55256344ea636756e3a04dd51106990b80",
+    "tree": "6ae18063ebd68d4cd7612b0775e09d06c51a1c86",
+    "built_tree": "f6fad657371996c957be23b126ad5f7a0db08726",
+    "previous_tree": "d9574e66517df82f76424994dc453deb02a34fb8",
     "tree_changed": true,
     "conflicts": 23,
     "manifest_entries": [
@@ -260,7 +260,7 @@
         "name": "t3code/main/mobile-tailscale-fleet",
         "kind": "branch",
         "source": "fork:t3code/main/mobile-tailscale-fleet",
-        "pin": "a1586a0b6bb96fa146aac95c545d3d1eb1cf2df3",
+        "pin": "5180e4451668cbe4c3bb7c6b127b7ab748e145c3",
         "fixup": "a4a005cf0402aeefd9e626de9e6db3fd9fa07ed0"
       },
       {
@@ -340,7 +340,7 @@
         "name": "t3code/main/mobile-settings-feed",
         "kind": "branch",
         "source": "fork:t3code/main/mobile-settings-feed",
-        "pin": "fdae7cf62236f7cfbd2c4888347e7bdcaa27faee"
+        "pin": "bf177cfa385e9c90f00159d5ca78d71d86fb35ea"
       },
       {
         "name": "t3code/main/scoped-environment-keys-integration",
@@ -414,7 +414,7 @@
         "name": "t3code/main/managed-peer-links",
         "kind": "branch",
         "source": "fork:t3code/main/managed-peer-links",
-        "pin": "ceda910edf2c3bf7b45a59abb84c3ae7040ff3be",
+        "pin": "8a9d286f272b245a1264f25a289f04c2d59b0188",
         "fixup": "08dae170f29f4505e203d50f1242a11864cd67a1"
       },
       {
@@ -713,7 +713,7 @@
       },
       {
         "name": "t3code/main/mobile-tailscale-fleet",
-        "oid": "a1586a0b6bb96fa146aac95c545d3d1eb1cf2df3",
+        "oid": "5180e4451668cbe4c3bb7c6b127b7ab748e145c3",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
@@ -850,7 +850,7 @@
       },
       {
         "name": "t3code/main/mobile-settings-feed",
-        "oid": "fdae7cf62236f7cfbd2c4888347e7bdcaa27faee",
+        "oid": "bf177cfa385e9c90f00159d5ca78d71d86fb35ea",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
@@ -1005,7 +1005,7 @@
       },
       {
         "name": "t3code/main/managed-peer-links",
-        "oid": "ceda910edf2c3bf7b45a59abb84c3ae7040ff3be",
+        "oid": "8a9d286f272b245a1264f25a289f04c2d59b0188",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
