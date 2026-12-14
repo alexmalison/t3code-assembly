@@ -147,7 +147,7 @@ As soon as the build and syntax gate pass:
    The aarch64-darwin value must come from a Mac. Consumers must not make
    the `t3code` input follow their own nixpkgs: the hash depends on the
    `fetchPnpmDeps` version, so it only matches the flake's pinned nixpkgs.
-   Record both values in `patches/mobile-fleet-pnpm-deps-hash.patch`.
+   Record both values in `patches/mobile-tailscale-fleet-coherence.patch`.
 
 6. Commit the assembly’s manifest, lock, tracked pairs, patches, docs, and
    submodule pin together using explicit paths.

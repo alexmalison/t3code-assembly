@@ -249,7 +249,7 @@ note = "T3CODE_MANAGED_{SETTINGS,KEYBINDINGS,CLIENT_SETTINGS}_FILE override user
 branch = "fork:t3code/main/mobile-tailscale-fleet"
 summary = "Enroll a phone in every fleet host from one encrypted bundle"
 note = "Stacked on managed-fleet. `t3 auth enrollment export` writes one host's entry; a coordinator (dotfiles gen-gh-pages/t3code/mint-enrollment.sh) combines them. Mobile pairs every host concurrently with per-host results and retry. Fleet handoffs and server-advertised membership were removed. The Home Manager fleetManifest option (pr-4699) now only feeds the export."
-fixup = "patches/mobile-fleet-pnpm-deps-hash.patch"
+fixup = "patches/mobile-tailscale-fleet-coherence.patch"
 
 # Holding mod+shift pins keycap hints to each composer control (model, effort,
 # access, plan/build, host, workspace, branch). A Shortcut hints setting can
@@ -333,7 +333,6 @@ branch = "fork:t3code/main/agent-verification"
 branch = "fork:t3code/main/environment-groups"
 summary = "Declarative environment groups with sidebar environment filtering and session visibility controls"
 note = "Hidden groups stay connected; reload restores each group’s declared default visibility. The sidebar header adds a persisted multi-select environment scope picker with inline group presets and session visibility toggles."
-fixup = "patches/environment-groups-mobile-duplicate-import.patch"
 
 # Electron's updater cannot run in a Nix install. Instead the desktop app polls
 # the fork's assembled branch and shows a published newer build as an update
