@@ -130,7 +130,7 @@ fixup = "patches/t3code-4437-shared-settings-flag.patch"
 branch = "fork:t3code/main/client-environment-suite"
 summary = "Client-only desktop, local server discovery and pairing"
 note = "Continuation of the closed #9376 (and #4444, #4474, #4486, #4496, #4548, #4559, #4567). Builds on main's Local environment setting (#9194): an existing local server or --backend-mode overrides it for one launch so the desktop attaches instead of spawning a second backend. Discovery reads server-runtime.json and pairs through `t3 pair --json`. Environment-scoped settings were dropped when main shipped its settings scopes. Per-environment accent colors and display names (#4505, #4538) live on fork:t3code/environment-accent-and-names, which is not carried."
-fixup = "patches/t3code-client-suite-storage-roots.patch"
+fixup = "patches/client-environment-suite-coherence.patch"
 
 # After an accepted thread.settle, the web client re-reads the thread a few
 # times and forces a snapshot resync if it still is not settled, so the settle

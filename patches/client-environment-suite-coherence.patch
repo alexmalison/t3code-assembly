@@ -267,3 +267,15 @@ index cc76b39cf9..4b9c291004 100644
  /**
   * Signal 0 does not deliver a signal; it only reports whether the process
   * exists. EPERM still means the process is alive but belongs to another user.
+diff --git a/apps/web/src/components/CommandPalette.composition.browser.test.tsx b/apps/web/src/components/CommandPalette.composition.browser.test.tsx
+index 4490f93a297..430044ba1ca 100644
+--- a/apps/web/src/components/CommandPalette.composition.browser.test.tsx
++++ b/apps/web/src/components/CommandPalette.composition.browser.test.tsx
+@@ -215,6 +215,7 @@ it("rejects a picked POSIX folder whose name ends in a space instead of adding i
+     },
+   ];
+   using _bridge = stubGlobal("desktopBridge", {
++    getLocalEnvironmentEnabled: () => true,
+     getWslState: async () => null,
+     pickFolder: async () => "/workspace/demo ",
+   });
