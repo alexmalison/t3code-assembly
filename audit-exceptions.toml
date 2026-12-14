@@ -30,7 +30,7 @@ reason = "The split-storage and client-storage topics retain serverConfigFileFla
 entry = "4437"
 missing_count = 46
 missing_sha256 = "e972d2efe625f11305f5d5b6a38c2b1585036074c89c264015fa5a20b9a26a9b"
-reason = "client-storage-separation replaces the split server roots used for desktop files with separate t3code-client roots: early settings lookup, client paths, Electron userData, CLI shim pinning, t3 app discovery and desktop triage logs all use the client roots, with corresponding fixture updates. resolveServerStorage factors host fields into storageHostInput, which preserves every host/path input; resolveDefaultT3StorageRoots delegates to resolvePlatformStorageRoots with the same t3code/t3code-dev names. Storage selection and its error union gain Retired/LegacyStorageMigratedError and migration-marker/journal guards; initialized split storage still wins unless migration is incomplete, and SSH mirrors those guards. dev-runner scrubs T3CODE_CLIENT_DIR together with the client-root selectors. The inherited DesktopWindowState.layer pipe is composed into DesktopRunningLocalServers with DesktopAppSettings still provide-merged, so window-state initialization remains carried. t3 app discovery reads the client roots, so cli/app.ts no longer needs DEV_VARIANT_PLACEHOLDER_URL; the client-storage-separation fixup drops the declaration the merge left behind. The SSH launch fixture now writes server-runtime.json for both storage layouts after the port is listening."
+reason = "client-storage-separation replaces the split server roots used for desktop files with separate t3code-client roots: early settings lookup, client paths, Electron userData, CLI shim pinning, t3 app discovery and desktop triage logs all use the client roots, with corresponding fixture updates. resolveServerStorage factors host fields into storageHostInput, which preserves every host/path input; resolveDefaultT3StorageRoots delegates to resolvePlatformStorageRoots with the same t3code/t3code-dev names. Storage selection and its error union gain Retired/LegacyStorageMigratedError and migration-marker/journal guards; initialized split storage still wins unless migration is incomplete, and SSH mirrors those guards. dev-runner scrubs T3CODE_CLIENT_DIR together with the client-root selectors. The inherited DesktopWindowState.layer pipe is composed into DesktopRunningLocalServers with DesktopAppSettings still provide-merged, so window-state initialization remains carried. t3 app discovery reads the client roots, so client-storage-separation drops cli/app.ts's DEV_VARIANT_PLACEHOLDER_URL declaration. The SSH launch fixture now writes server-runtime.json for both storage layouts after the port is listening."
 
 [[exception]]
 entry = "t3code/main/client-environment-suite"
@@ -124,15 +124,15 @@ reason = "The final i18n fixup runs the formatter over ChatView.logic.ts, which 
 
 [[exception]]
 entry = "t3code/main/usage-summary-cache"
-missing_count = 2
-missing_sha256 = "f61b3caf0d18a6cfcac28bb472e8f3be6e3860f07b24e2afbd723ae870c8eaa0"
-reason = "The final i18n fixup runs the formatter over the web and mobile-nitro usage atoms: the one-line statuses.push({ environmentId, label, isConnected, isConnecting, ...access, summary: null }) is wrapped one field per line, with the same fields."
+missing_count = 1
+missing_sha256 = "8f509692738fe46432bf56982cb9456d3c2b5c387ccb46f98aa6566a25635a1c"
+reason = "The final i18n fixup runs the formatter over the web usage atom: the one-line m(msg(\"This environment is not connected. Totals include its last reported usage.\")) is wrapped across lines with the same message."
 
 [[exception]]
 entry = "t3code/main/mobile-usage-summary-cache"
-missing_count = 2
-missing_sha256 = "f61b3caf0d18a6cfcac28bb472e8f3be6e3860f07b24e2afbd723ae870c8eaa0"
-reason = "Inherited from usage-summary-cache, which this branch carries: the final i18n fixup's formatter wraps the one-line statuses.push({ environmentId, label, isConnected, isConnecting, ...access, summary: null }) one field per line in the web and mobile-nitro usage atoms, with the same fields."
+missing_count = 1
+missing_sha256 = "8f509692738fe46432bf56982cb9456d3c2b5c387ccb46f98aa6566a25635a1c"
+reason = "Inherited from usage-summary-cache, which this branch carries: the final i18n fixup's formatter wraps the web usage atom's one-line m(msg(\"This environment is not connected. Totals include its last reported usage.\")) across lines with the same message."
 
 [[exception]]
 entry = "t3code/main/environment-groups"
