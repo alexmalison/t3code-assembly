@@ -1,8 +1,8 @@
 diff --git a/apps/server/src/server.ts b/apps/server/src/server.ts
-index c1752b5388c..9972d01a97a 100644
+index 2a5140b1b4f..562ce716d05 100644
 --- a/apps/server/src/server.ts
 +++ b/apps/server/src/server.ts
-@@ -1039,73 +1039,75 @@ const layerMakeRoutes = Layer.mergeAll(
+@@ -1048,73 +1048,75 @@ const layerMakeRoutes = Layer.mergeAll(
    Layer.effectDiscard(
      ManagedPeerLinks.ManagedPeerLinks.pipe(Effect.flatMap((managed) => managed.start())),
    ),
@@ -141,10 +141,10 @@ index c1752b5388c..9972d01a97a 100644
  const layerMakeServer = Layer.unwrap(
    Effect.gen(function* () {
 diff --git a/apps/web/src/components/ChatView.logic.ts b/apps/web/src/components/ChatView.logic.ts
-index ab667dca31c..15df5a62db9 100644
+index 576c20b5df9..d979dea1b99 100644
 --- a/apps/web/src/components/ChatView.logic.ts
 +++ b/apps/web/src/components/ChatView.logic.ts
-@@ -1147,9 +1147,7 @@ export async function recoverDraftThreadAfterBootstrap(
+@@ -1164,9 +1164,7 @@ export async function recoverDraftThreadAfterBootstrap(
      return true;
    }
  
@@ -155,34 +155,17 @@ index ab667dca31c..15df5a62db9 100644
    return false;
  }
  
-diff --git a/apps/web/src/state/threads.ts b/apps/web/src/state/threads.ts
-index 5cb7e935e2d..088b6cb6a4a 100644
---- a/apps/web/src/state/threads.ts
-+++ b/apps/web/src/state/threads.ts
-@@ -171,7 +171,9 @@ export function createRunningThreadKeepAliveAtom<E>(input: {
- }
- 
- export const runningThreadKeepAliveAtom = createRunningThreadKeepAliveAtom({
--  environmentIdsAtom: createLocalKeepAliveEnvironmentIdsAtom(environmentCatalog.unfilteredCatalogValueAtom),
-+  environmentIdsAtom: createLocalKeepAliveEnvironmentIdsAtom(
-+    environmentCatalog.unfilteredCatalogValueAtom,
-+  ),
-   threadsAtom: environmentThreadShells.environmentThreadsAtom,
-   stateAtom: environmentThreads.stateAtom,
- });
 diff --git a/apps/web/src/state/usage.ts b/apps/web/src/state/usage.ts
-index 3ab51ea2ef6..f91380ca47d 100644
+index 1926c579cc0..280a7950e74 100644
 --- a/apps/web/src/state/usage.ts
 +++ b/apps/web/src/state/usage.ts
-@@ -111,7 +111,11 @@ export const usageByWindowAtom = Atom.family((windowKey: string) =>
+@@ -93,7 +93,9 @@ export const usageByWindowAtom = Atom.family((windowKey: string) =>
              : result._tag === "Failure"
-               ? m(msg("This environment could not report usage."))
-               : !isConnected && !isConnecting && phase !== "reconnecting" && summary !== null
--                ? m(msg("This environment is not connected. Totals include its last reported usage."))
-+                ? m(
-+                    msg(
-+                      "This environment is not connected. Totals include its last reported usage.",
-+                    ),
+               ? msg("This environment could not report usage.")
+               : !isConnected && !isConnecting && phase !== "reconnecting"
+-                ? msg("This environment is not connected. Totals include its last reported usage.")
++                ? msg(
++                    "This environment is not connected. Totals include its last reported usage.",
 +                  )
                  : null,
          summary,

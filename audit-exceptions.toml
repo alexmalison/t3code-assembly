@@ -11,14 +11,14 @@ reason = "desktopWindowStatePath moved out of DesktopEnvironment into DesktopSta
 [[exception]]
 entry = "t3code/main/desktop-client-location"
 missing_count = 41
-missing_sha256 = "18869d0e882d7c348dbea336285fc0a7222119d3f9985856d21543b1a06e0928"
-reason = "The XDG storage topic replaces base-dir helpers with storage layout selection and passes the selected config and state directories to resolveDesktopClientPaths. The early Electron startup still honors the client directory flag and environment variable. DesktopWindowState and DesktopAppSettings are provided through the composed DesktopRunningLocalServers layer."
+missing_sha256 = "308a181618944a1b981308a3091793dbf2568e42a13227cce7b4c5214d054966"
+reason = "The XDG storage topic replaces base-dir helpers with storage layout selection and passes the selected config and state directories to resolveDesktopClientPaths. The early Electron startup still honors the client directory flag and environment variable. DesktopWindowState and DesktopAppSettings are provided through the composed DesktopRunningLocalServers layer. The rebased branch's clientSettingsPath joins CLIENT_SETTINGS_FILE_NAME onto clientConfigDir; the built DesktopStatePaths does the same with the module-level join instead of input.joinPath."
 
 [[exception]]
 entry = "t3code/main/server-location-overrides"
-missing_count = 84
-missing_sha256 = "9869b9ef4e5903fee52490a736e9ecb473d67e76af5f7a1a7f522ecd84276aaa"
-reason = "server-config-file extends the location flag bundles with serverConfigFileFlags and T3CODE_SERVER_CONFIG_FILE. The split-storage and client-storage topics replace resolveBaseDir/fallbackBaseDir with layout selection, then apply the same per-category overrides through deriveServerStoragePaths; legacy stateDir remains dataDir, while split state/runtime roots own the database, IDs, secrets, logs and runtime record. Desktop override expansion uses expandT3HomePath and backendCwd. The Windows filter now has Set<string> and matches upper-cased names from T3_STORAGE_ENVIRONMENT_NAMES and T3_SERVER_LOCATION_ENVIRONMENT_NAMES. Service layer parameters gain storage roots; triage/uninstall/pair discovery use the selected roots, trace summary also reads server.json, and AgentSessionScanner's exclusion test expands to all five roots. Boot-service, SSH and dev-runner lists use the shared override-name constant, still clearing every original override. SSH fixtures retain launch/diagnostic assertions while accepting login-shell options and collecting stdout; the renamed pinning test covers every server override. The SSH fake server's runtime-record fixture now picks its directory by storage layout (pr-4437), still joining userdata onto --base-dir in the legacy layout."
+missing_count = 87
+missing_sha256 = "5e1c3e1fd1eb912e68f3707d93a72782d94e9bc34d152cf95a050c2cf68c8e1b"
+reason = "server-config-file extends the location flag bundles with serverConfigFileFlags and T3CODE_SERVER_CONFIG_FILE. The split-storage and client-storage topics replace resolveBaseDir/fallbackBaseDir with layout selection, then apply the same per-category overrides through deriveServerStoragePaths; legacy stateDir remains dataDir, while split state/runtime roots own the database, IDs, secrets, logs and runtime record. Desktop override expansion uses expandT3HomePath and backendCwd. The Windows filter now has Set<string> and matches upper-cased names from T3_STORAGE_ENVIRONMENT_NAMES and T3_SERVER_LOCATION_ENVIRONMENT_NAMES. Service layer parameters gain storage roots; triage/uninstall/pair discovery use the selected roots, trace summary also reads server.json, and AgentSessionScanner's exclusion test expands to all five roots. Boot-service, SSH and dev-runner lists use the shared override-name constant, still clearing every original override. SSH fixtures retain launch/diagnostic assertions while accepting login-shell options and collecting stdout; the renamed pinning test covers every server override. The SSH fake server's runtime-record fixture now picks its directory by storage layout (pr-4437), still joining userdata onto --base-dir in the legacy layout. cli/config.ts's one-line `export { baseDirFlag, serverLocationFlags, sharedServerCommandFlags }` is wrapped one name per line once server-config-file, shared-server-settings and #4437 extend that re-export; serverLocationFlags is still exported. authLocationFlags and every connect.ts command spread serverConfigFileFlags, which itself spreads serverLocationFlags."
 
 [[exception]]
 entry = "t3code/main/server-config-file"
@@ -40,15 +40,15 @@ reason = "#4437's storage roots replace the suite's baseDir/variant runtime-stat
 
 [[exception]]
 entry = "t3code/main/shared-server-settings"
-missing_count = 13
-missing_sha256 = "d70243062dd18cda15ccc678a8d6023c9a9a5ae1ef9bb0819271b40221667c1c"
-reason = "Declarative settings replaces four serverSettings lines with managedSettingsPath and settingsStateFor, retaining baseline, local settings, effective managed settings and parseFailure; cached and emitted values carry policy locks through toEffective. The fifth line is project.ts's projectLocationFlags import: server-config-file replaces it with serverConfigFileFlags, which projectSettingsFlags extends with sharedSettingsFile. The remaining six are test-helper lines: declarative-settings carries the single layerSharedServerSettings helper in options form ({ managed, secretStoreLayer, policy }), defaulting secretStoreLayer to ServerSecretStore.layer and supplying ManagedPolicy.layerTest(options.policy); the store-unavailable, conditional layerSecret and policy call sites pass their layers and policy under those options. The disk reader also loads managedSettingsPath and applies policy locks to the effective values after layering the shared, local and managed documents. Two more serverSettings lines are rewritten so managed values behave correctly: layerSettingsDocuments passes its atomicEntryKeys through instead of ATOMIC_ENTRY_SETTINGS_KEYS, which makes managed text generators replace whole entries, and save destructures effective alongside current and parseFailure, so redacted managed credentials echo back against the effective settings."
+missing_count = 14
+missing_sha256 = "062eb80c484b1f48a1fbbb73e2291af15f1dcc048231bfa4815217ad1f151838"
+reason = "Declarative settings replaces six serverSettings lines. Four become managedSettingsPath and settingsStateFor, retaining baseline, local settings, effective managed settings and parseFailure; cached and emitted values carry policy locks through toEffective, and the disk reader also loads managedSettingsPath and applies policy locks to the effective values after layering the shared, local and managed documents. It threads an atomicEntryKeys parameter through layerSettingsDocuments (so the managed layer can add textGenerators via MANAGED_ATOMIC_ENTRY_KEYS), making the recursive call `layerSettingsDocuments(below, value, atomicEntryKeys, atomicEntryKeys.has(key))`, and the update path destructures `{ settings: current, effective, parseFailure }` from the same reloaded state. Two are cli lines: project.ts's projectLocationFlags import, which server-config-file replaces with serverConfigFileFlags that projectSettingsFlags extends with sharedSettingsFile; and cli/config.ts's one-line `export { baseDirFlag, sharedServerCommandFlags, sharedSettingsFileFlag }`, wrapped one name per line once server-config-file and #4437 extend the same re-export, with sharedSettingsFileFlag still exported. The remaining six are test-helper lines: declarative-settings carries the single layerSharedServerSettings helper in options form ({ managed, secretStoreLayer, policy }), defaulting secretStoreLayer to ServerSecretStore.layer and supplying ManagedPolicy.layerTest(options.policy); the store-unavailable, conditional layerSecret and policy call sites pass their layers and policy under those options."
 
 [[exception]]
 entry = "t3code/main/declarative-settings"
-missing_count = 1
-missing_sha256 = "86333bcbf280ce162fcefcf210d4cff1fc08ffccfdb7b653df992e0e77bd0a49"
-reason = "Inherited from shared-server-settings through this stacked branch: project.ts's `projectLocationFlags,` import, which server-config-file renames to serverConfigFileFlags; projectSettingsFlags spreads it and adds sharedSettingsFile."
+missing_count = 2
+missing_sha256 = "230e0a2c2b43b3d16b8694ad9def8166d545d2b35577754508651abe4b8be354"
+reason = "Inherited from shared-server-settings through this stacked branch: project.ts's `projectLocationFlags,` import, which server-config-file renames to serverConfigFileFlags; projectSettingsFlags spreads it and adds sharedSettingsFile. cli/config.ts's one-line `export { baseDirFlag, sharedServerCommandFlags, sharedSettingsFileFlag }` is wrapped one name per line once server-config-file and #4437 add serverConfigFileFlags, serverLocationFlags and CliStorageLayout to the same re-export; sharedSettingsFileFlag is still exported."
 
 [[exception]]
 entry = "t3code/main/client-storage-separation"
@@ -76,9 +76,9 @@ reason = "In nix/package.nix, the assembly update notice fixup reads the full bu
 
 [[exception]]
 entry = "t3code/main/usage-host-resilience"
-missing_count = 4
-missing_sha256 = "4730a8602868a04021b6c288dbcc1671a1d9938bbddd82e052b36044e9e97d66"
-reason = "usage-summary-cache's coherence fixup narrows the disconnected error to hosts without a summary and uses the existing phase local instead of presentation.connection.phase. Hosts with cached totals remain stale while connecting/reconnecting and report last-reported usage once offline; unanswered disconnected hosts still report unavailable. The cached-reconnect test is renamed and its assertion now requires error: null alongside the preserved summary; all other resilience behavior remains carried."
+missing_count = 6
+missing_sha256 = "1d32c9366d1924a188c9f479be04eee3c853146e8ebe7c5f2d3232830924c0ec"
+reason = "usage-summary-cache's coherence fixup narrows the disconnected error to hosts without a summary (`error:` then `!isConnected && summary === null` on its own line) and uses the existing phase local instead of presentation.connection.phase. Hosts with cached totals remain stale while connecting/reconnecting and report last-reported usage once offline; unanswered disconnected hosts still report unavailable. The cached-reconnect test is renamed and its separate `disconnected` status and not-null error assertion become one toMatchObject requiring error: null alongside the preserved summary; all other resilience behavior remains carried."
 
 [[exception]]
 entry = "t3code/main/usage-breakdowns"
@@ -124,15 +124,15 @@ reason = "The final i18n fixup runs the formatter over ChatView.logic.ts, which 
 
 [[exception]]
 entry = "t3code/main/usage-summary-cache"
-missing_count = 1
-missing_sha256 = "8f509692738fe46432bf56982cb9456d3c2b5c387ccb46f98aa6566a25635a1c"
-reason = "The final i18n fixup runs the formatter over the web usage atom: the one-line m(msg(\"This environment is not connected. Totals include its last reported usage.\")) is wrapped across lines with the same message."
+missing_count = 2
+missing_sha256 = "b24a01748aeaaf498c2775dd28852a3b47d19333410e521fa52bc4587138b689"
+reason = "In the web usage atom, this entry's coherence fixup (patches/usage-cache-host-resilience.patch) puts usage-host-resilience's `!isConnected && summary === null` unavailable check first, so the later last-reported-usage branch drops its now-redundant `summary !== null` term (`!isConnected && !isConnecting && phase !== \"reconnecting\"`), and the formatter wraps its msg(\"This environment is not connected. Totals include its last reported usage.\") call across lines with the same text."
 
 [[exception]]
 entry = "t3code/main/mobile-usage-summary-cache"
-missing_count = 1
-missing_sha256 = "8f509692738fe46432bf56982cb9456d3c2b5c387ccb46f98aa6566a25635a1c"
-reason = "Inherited from usage-summary-cache, which this branch carries: the final i18n fixup's formatter wraps the web usage atom's one-line m(msg(\"This environment is not connected. Totals include its last reported usage.\")) across lines with the same message."
+missing_count = 2
+missing_sha256 = "b24a01748aeaaf498c2775dd28852a3b47d19333410e521fa52bc4587138b689"
+reason = "Inherited from usage-summary-cache, which this branch carries: in the web usage atom, usage-summary-cache's coherence fixup (patches/usage-cache-host-resilience.patch) puts usage-host-resilience's `!isConnected && summary === null` unavailable check first, so the later last-reported-usage branch drops its now-redundant `summary !== null` term (`!isConnected && !isConnecting && phase !== \"reconnecting\"`), and the formatter wraps its msg(\"This environment is not connected. Totals include its last reported usage.\") call across lines with the same text."
 
 [[exception]]
 entry = "t3code/main/sidebar-one-time-schedules"

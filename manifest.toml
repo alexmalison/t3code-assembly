@@ -266,9 +266,6 @@ branch = "fork:t3code/main/usage-summary-cache"
 fixup = "patches/usage-cache-host-resilience.patch"
 
 [[entry]]
-branch = "fork:t3code/main/codex-archived-sessions"
-
-[[entry]]
 branch = "fork:t3code/main/usage-scan-backoff"
 
 # A thread can name an agent profile (<stateDir>/profiles/<id>) whose
@@ -592,3 +589,7 @@ reason = "Upstream #40736 (cd3a57ac72) now shows the environment on thread rows.
 [[exclude]]
 branch = "fork:t3code/main/antigravity-account-email"
 reason = "Obsoleted by upstream #53053 (4ee93eb1e7), which populates Antigravity auth.email from id_token_email and clears usage limits on account switch."
+
+[[exclude]]
+branch = "fork:t3code/main/codex-archived-sessions"
+reason = "Superseded by upstream #55570: archived_sessions is scanned alongside sessions as one Codex usage source."
