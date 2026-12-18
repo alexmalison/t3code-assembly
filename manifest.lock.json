@@ -13,7 +13,7 @@
       "t3code/main/client-storage-separation": "e80f068211abb11eb77dc0a12c1d1dbc148fca73",
       "t3code/main/composer-control-shortcuts": "9ca96890a6eaa985bef62abc9a8a9da5613c69ce",
       "t3code/main/copy-thread-markdown": "733290becba221dfbc581e93c996b77098273380",
-      "t3code/main/declarative-settings": "d3a4f0cf6f0f7b6f4f7a010c6448bb410783d416",
+      "t3code/main/declarative-settings": "4bbdd3c2072163d28e3aabdf88c0c45a310f145e",
       "t3code/main/desktop-client-location": "172480a62ea57aac3c2764bf40999ee389964db6",
       "t3code/main/desktop-interactive-popout": "17a3789ea7f12f28741648e06579c453ca025498",
       "t3code/main/desktop-wake-reconnect": "235263b68c1ee5d0cf7395ce2840033dd6a1af1b",
@@ -69,13 +69,13 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-18T20:32:53.824862680+00:00",
+    "generated": "2026-12-18T20:52:04.919436082+00:00",
     "base": "6c90181c71445a92277f5c0a53d556786f01c6c0",
-    "commit": "3c4fb40f6b29d995cd0d11059532307174ab0f22",
-    "pre_provenance_commit": "a7dc9dda08c2ea623f0f7ebb6af97242740e0465",
-    "tree": "0d66c51aa82daeabe3086a94c19da9f3b8513cac",
-    "built_tree": "a931897b288fb6a1c84070d99176747d1724ea11",
-    "previous_tree": "90f6f3bca609344790cb0f2a778ecaacce00c867",
+    "commit": "018dd505bb9dec1d0704cf0c6c8384655f0e2c2a",
+    "pre_provenance_commit": "c9e43d6b663d51adc131823dac1a6f37cf070431",
+    "tree": "f29d6bdf1bf592080655a48ea7227aa62d4fb261",
+    "built_tree": "9a344c3a4283dc86c2ab25e2857e99705bbd83d9",
+    "previous_tree": "0d66c51aa82daeabe3086a94c19da9f3b8513cac",
     "tree_changed": true,
     "conflicts": 25,
     "manifest_entries": [
@@ -254,7 +254,7 @@
         "name": "t3code/main/declarative-settings",
         "kind": "branch",
         "source": "fork:t3code/main/declarative-settings",
-        "pin": "d3a4f0cf6f0f7b6f4f7a010c6448bb410783d416"
+        "pin": "4bbdd3c2072163d28e3aabdf88c0c45a310f145e"
       },
       {
         "name": "t3code/main/mobile-tailscale-fleet",
@@ -712,7 +712,7 @@
       },
       {
         "name": "t3code/main/declarative-settings",
-        "oid": "d3a4f0cf6f0f7b6f4f7a010c6448bb410783d416",
+        "oid": "4bbdd3c2072163d28e3aabdf88c0c45a310f145e",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
