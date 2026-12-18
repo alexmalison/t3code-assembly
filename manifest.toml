@@ -446,6 +446,12 @@ summary = "Interactive pop-out window for server browser tabs on desktop"
 note = "Fixes pingdotgg/t3code#48551. On Linux the window keeps Chromium's \"Picture in picture\" title so Hyprland's PiP rule floats and pins it."
 fixup = "patches/i18n-catalogs-regenerated.patch"
 
+[[entry]]
+branch = "fork:t3code/main/trust-clusters"
+summary = "Opt-in trust clusters for servers and devices with one-way sharing"
+note = "Preserve managed links and use the running fleet server’s environment ID in the cluster CLI."
+fixup = "patches/trust-clusters-coherence.patch"
+
 [[exclude]]
 pr = 32608
 reason = "Closed upstream in favor of #29116, which is carried instead (same desktop wake delivery plus unlock and a post-wake retry)."

@@ -1,0 +1,178 @@
+diff --git a/apps/server/src/cli/cluster.test.ts b/apps/server/src/cli/cluster.test.ts
+index 0d58f043b4f..ba7b6b562d9 100644
+--- a/apps/server/src/cli/cluster.test.ts
++++ b/apps/server/src/cli/cluster.test.ts
+@@ -5,6 +5,7 @@ import { expect, it } from "@effect/vitest";
+ import * as Effect from "effect/Effect";
+ import * as FileSystem from "effect/FileSystem";
+ import * as Layer from "effect/Layer";
++import * as Path from "effect/Path";
+ import * as FetchHttpClient from "effect/http/FetchHttpClient";
+ import * as TestConsole from "effect/testing/TestConsole";
+ 
+@@ -12,6 +13,10 @@ import { runCliWith } from "../binCli.ts";
+ import { serveMember } from "../cluster/Clusters.testkit.ts";
+ import * as PeerLinks from "../peer/PeerLinks.ts";
+ import { descriptorOf } from "../peer/PeerLinks.testkit.ts";
++import {
++  makePersistedServerRuntimeState,
++  persistServerRuntimeState,
++} from "../serverRuntimeState.ts";
+ 
+ const layerCliRuntime = Layer.mergeAll(
+   NodeServices.layer,
+@@ -31,6 +36,15 @@ it.effect("a machine joins a cluster from the command line and can be told to pr
+     Effect.gen(function* () {
+       const fs = yield* FileSystem.FileSystem;
+       const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-cluster-cli-" });
++      const path = yield* Path.Path;
++      yield* fs.makeDirectory(path.join(baseDir, "userdata"));
++      yield* persistServerRuntimeState({
++        path: path.join(baseDir, "userdata", "server-runtime.json"),
++        state: yield* makePersistedServerRuntimeState({
++          config: { host: undefined, devUrl: undefined, environmentIdOverride: "fleet:bravo" },
++          port: 0,
++        }),
++      });
+       const alpha = yield* serveMember(descriptorOf("environment-alpha", "Alpha"));
+       const { cluster } = yield* alpha.clusters.create({ name: "personal" });
+       const invite = (uses: number | null) =>
+@@ -57,6 +71,9 @@ it.effect("a machine joins a cluster from the command line and can be told to pr
+       expect(joined).toContain("Linked 1 member(s) of personal.");
+       // An invitation is a secret, and is never printed back.
+       expect(joined).not.toContain(token);
++      expect(
++        (yield* alpha.clusters.get(cluster)).members.map((member) => member.environmentId),
++      ).toContain("fleet:bravo");
+       expect(yield* alpha.linkSessions).toHaveLength(1);
+ 
+       yield* cli("list");
+diff --git a/apps/server/src/cli/cluster.ts b/apps/server/src/cli/cluster.ts
+index 3bc89ce2c6c..e8e35a3c03c 100644
+--- a/apps/server/src/cli/cluster.ts
++++ b/apps/server/src/cli/cluster.ts
+@@ -43,17 +43,22 @@ const runWithClusters = Effect.fn("cluster.runWithClusters")(function* <A, E>(
+ ) {
+   const logLevel = yield* GlobalFlag.LogLevel;
+   const config = yield* resolveCliAuthConfig(flags, logLevel, options);
+-  const serverRunning = yield* readLiveServerRuntimeState(config.serverRuntimeStatePath).pipe(
+-    Effect.map(Option.isSome),
+-    Effect.orElseSucceed(() => false),
++  const runtime = yield* readLiveServerRuntimeState(config.serverRuntimeStatePath).pipe(
++    Effect.orElseSucceed(() => Option.none()),
+   );
++  const serverRunning = Option.isSome(runtime);
++  // Fleet services set the environment id in their own process, outside the CLI's shell.
++  const local =
++    Option.isSome(runtime) && runtime.value.environmentIdOverride
++      ? { ...config, environmentIdOverride: runtime.value.environmentIdOverride }
++      : config;
+   return yield* Clusters.Clusters.pipe(
+     Effect.flatMap((clusters) => run(clusters, { serverRunning })),
+     // A refusal or an unreachable member is an expected outcome: print its message, not a stack.
+     Effect.catchIf(Schema.is(Clusters.ClusterError), (error) =>
+       Effect.fail(new CliError.UserError({ cause: error, userMessage: error.message })),
+     ),
+-    Effect.provide(Clusters.layer.pipe(Layer.provide(layerPeerLinks(config, options)))),
++    Effect.provide(Clusters.layer.pipe(Layer.provide(layerPeerLinks(local, options)))),
+   );
+ });
+ 
+diff --git a/apps/server/src/peer/PeerLinks.ts b/apps/server/src/peer/PeerLinks.ts
+index 5e176a76c1a..4f310bd0ab8 100644
+--- a/apps/server/src/peer/PeerLinks.ts
++++ b/apps/server/src/peer/PeerLinks.ts
+@@ -650,15 +650,19 @@ const make = Effect.gen(function* () {
+       lastReachedAt: now,
+       lastError: null,
+     };
+-    yield* store(linked, issued.access_token);
++    yield* store(linked, issued.access_token, options?.managedFingerprint);
+     return { link: linked, alreadyLinked: false };
+   });
+ 
+   /** Saves a link and its token, replacing and ending any link to the same peer. */
+-  const store = Effect.fn("PeerLinks.store")(function* (linked: PeerLink, accessToken: string) {
++  const store = Effect.fn("PeerLinks.store")(function* (
++    linked: PeerLink,
++    accessToken: string,
++    managedFingerprint?: string,
++  ) {
+     // The token goes under a name of its own before the row points at it,
+     // so the row and its token are replaced together.
+-    const secretName = yield* newSecretName(options?.managedFingerprint);
++    const secretName = yield* newSecretName(managedFingerprint);
+     yield* secrets
+       .set(secretName, new TextEncoder().encode(accessToken))
+       .pipe(Effect.catch(failStorage));
+diff --git a/apps/server/src/server.ts b/apps/server/src/server.ts
+index 42a8476b7be..89f98e8e021 100644
+--- a/apps/server/src/server.ts
++++ b/apps/server/src/server.ts
+@@ -1100,6 +1100,12 @@ const layerMakeRoutes = Layer.mergeAll(
+     Layer.provide(
+       Layer.mergeAll(PeerForwarding.layer, PeerThreadRelay.layer, PeerClientPairing.layer).pipe(
+         Layer.provideMerge(PeerMcpClient.layer),
++        Layer.provideMerge(
++          Layer.mergeAll(ClusterAccess.layer, ClustersFile.layer).pipe(
++            Layer.provideMerge(Clusters.layer),
++            Layer.provide(ClusterKeeper.layerAdvertisedUrls),
++          ),
++        ),
+         Layer.provideMerge(PeerLinks.layer),
+       ),
+     ),
+diff --git a/apps/server/src/serverRuntimeState.ts b/apps/server/src/serverRuntimeState.ts
+index 8c0e6c6e960..7e538cd97dc 100644
+--- a/apps/server/src/serverRuntimeState.ts
++++ b/apps/server/src/serverRuntimeState.ts
+@@ -38,7 +38,7 @@ export const makePersistedServerRuntimeState = (input: {
+   readonly config: Pick<
+     ServerConfig.ServerConfig["Service"],
+     "host" | "privateNetworkOnly" | "devUrl"
+-  >;
++  > & { readonly environmentIdOverride?: string | undefined };
+   readonly port: number;
+   readonly serviceManaged?: boolean;
+   readonly managedPolicy?: PersistedServerRuntimeState["managedPolicy"];
+@@ -46,6 +46,9 @@ export const makePersistedServerRuntimeState = (input: {
+   Effect.map(DateTime.now, (now) => ({
+     version: 1,
+     pid: process.pid,
++    ...(input.config.environmentIdOverride
++      ? { environmentIdOverride: input.config.environmentIdOverride }
++      : {}),
+     ...(input.config.host ? { host: input.config.host } : {}),
+     ...(input.config.privateNetworkOnly ? { privateNetworkOnly: true } : {}),
+     port: input.port,
+diff --git a/apps/server/src/ws.ts b/apps/server/src/ws.ts
+index 016f4596a4f..b279e23edd7 100644
+--- a/apps/server/src/ws.ts
++++ b/apps/server/src/ws.ts
+@@ -5290,8 +5290,12 @@ export const layer = Layer.unwrap(
+                 ),
+               ),
+               Layer.provide(Layer.succeed(PeerLinks.PeerLinks, peerLinks)),
+-              Layer.provide(Layer.succeed(Clusters.Clusters, clusters)),
+-              Layer.provide(Layer.succeed(ClusterAccess.ClusterAccess, clusterAccess)),
++              Layer.provide(
++                Layer.merge(
++                  Layer.succeed(Clusters.Clusters, clusters),
++                  Layer.succeed(ClusterAccess.ClusterAccess, clusterAccess),
++                ),
++              ),
+               Layer.provide(Layer.succeed(PeerLinkRequests.PeerLinkRequests, peerLinkRequests)),
+               Layer.provide(Layer.succeed(PeerThreadRelay.PeerThreadRelay, peerThreadRelay)),
+               Layer.provide(Layer.succeed(PeerClientPairing.PeerClientPairing, peerClientPairing)),
+diff --git a/packages/shared/src/serverRuntimeState.ts b/packages/shared/src/serverRuntimeState.ts
+index 0506da35ead..59a12aa5fad 100644
+--- a/packages/shared/src/serverRuntimeState.ts
++++ b/packages/shared/src/serverRuntimeState.ts
+@@ -15,6 +15,7 @@ export const PersistedServerRuntimeState = Schema.Struct({
+   version: Schema.Literal(1),
+   pid: Schema.Int,
+   ownerId: Schema.optional(Schema.String),
++  environmentIdOverride: Schema.optional(Schema.String),
+   host: Schema.optional(Schema.String),
+   privateNetworkOnly: Schema.optional(Schema.Boolean),
+   port: Schema.Int,
