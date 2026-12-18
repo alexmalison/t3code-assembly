@@ -13,7 +13,7 @@
       "t3code/main/client-storage-separation": "e80f068211abb11eb77dc0a12c1d1dbc148fca73",
       "t3code/main/composer-control-shortcuts": "9ca96890a6eaa985bef62abc9a8a9da5613c69ce",
       "t3code/main/copy-thread-markdown": "733290becba221dfbc581e93c996b77098273380",
-      "t3code/main/declarative-settings": "4bbdd3c2072163d28e3aabdf88c0c45a310f145e",
+      "t3code/main/declarative-settings": "a7950f0c2f371db9248eefca30ca8d0c41ca342c",
       "t3code/main/desktop-client-location": "172480a62ea57aac3c2764bf40999ee389964db6",
       "t3code/main/desktop-interactive-popout": "17a3789ea7f12f28741648e06579c453ca025498",
       "t3code/main/desktop-wake-reconnect": "235263b68c1ee5d0cf7395ce2840033dd6a1af1b",
@@ -21,7 +21,7 @@
       "t3code/main/environment-groups": "025b51a128f6330c0bada5e2c61b5ed9a47b2467",
       "t3code/main/eva-extension": "a6edbdd850b85fb93f53d87e76632f33b0985bbd",
       "t3code/main/favicon-refresh-on-click": "8ac6650fad9c7d9a68cff6b0569218b40f65a4ee",
-      "t3code/main/fdroid-distribution": "748f435ae7971c1083960f0e062a07029f2800ce",
+      "t3code/main/fdroid-distribution": "25873d15a0585c54c3f6d14ecb2b37030f8d23cd",
       "t3code/main/live-voice": "9b50e4b1107ea8a2a02296baaf34244eab67839a",
       "t3code/main/managed-fleet": "9b92f86435e88b9968db11d4a7ad6b1add6438d2",
       "t3code/main/managed-peer-links": "b30993646fe7fe4331fe3201b3e86a118e8f265e",
@@ -56,7 +56,7 @@
       "t3code/main/snooze-day-offsets": "5e993b64ea4f4d39f568b428dcac21a459cec5f5",
       "t3code/main/split-run-context-controls": "43cf20302e79ee6dec782ad0d63b9d07c2b021f5",
       "t3code/main/thread-pop-out": "b404d91062d635f3698f285554a06c96e5829091",
-      "t3code/main/trust-clusters": "fc42290c3e90ab461c9c373805df407ddc94d8a7",
+      "t3code/main/trust-clusters": "7c7fc11ae7852d6dcefdf8b036d71bd7ab1735c7",
       "t3code/main/typecheck-fixes": "a6c45fd7397954cc1755b038c5c954b6fd7c9b3d",
       "t3code/main/usage-breakdowns": "57bbb820b3bafb93668515bb7b9b4c1031dbdaed",
       "t3code/main/usage-chart-provider-toggle": "e9e4afd6456bcad82312d2499b58c2ea81b0f86b",
@@ -69,13 +69,13 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-18T20:52:04.919436082+00:00",
+    "generated": "2026-12-18T21:30:41.883028902+00:00",
     "base": "6c90181c71445a92277f5c0a53d556786f01c6c0",
-    "commit": "018dd505bb9dec1d0704cf0c6c8384655f0e2c2a",
-    "pre_provenance_commit": "c9e43d6b663d51adc131823dac1a6f37cf070431",
-    "tree": "f29d6bdf1bf592080655a48ea7227aa62d4fb261",
-    "built_tree": "9a344c3a4283dc86c2ab25e2857e99705bbd83d9",
-    "previous_tree": "0d66c51aa82daeabe3086a94c19da9f3b8513cac",
+    "commit": "4552d33624f10de21ef08f93996db5a2372aa2a5",
+    "pre_provenance_commit": "671662cdde96d52ee7a79964d7c3963aaa704299",
+    "tree": "924a91a3fc33c85acad1b7ebddbe551c71f8d8ee",
+    "built_tree": "914824a5486b4c0f8e1f9a5a22609e8e2a6e0b1c",
+    "previous_tree": "f29d6bdf1bf592080655a48ea7227aa62d4fb261",
     "tree_changed": true,
     "conflicts": 25,
     "manifest_entries": [
@@ -206,7 +206,7 @@
         "name": "t3code/main/fdroid-distribution",
         "kind": "branch",
         "source": "fork:t3code/main/fdroid-distribution",
-        "pin": "748f435ae7971c1083960f0e062a07029f2800ce"
+        "pin": "25873d15a0585c54c3f6d14ecb2b37030f8d23cd"
       },
       {
         "name": "t3code/main/pr-4318",
@@ -254,7 +254,7 @@
         "name": "t3code/main/declarative-settings",
         "kind": "branch",
         "source": "fork:t3code/main/declarative-settings",
-        "pin": "4bbdd3c2072163d28e3aabdf88c0c45a310f145e"
+        "pin": "a7950f0c2f371db9248eefca30ca8d0c41ca342c"
       },
       {
         "name": "t3code/main/mobile-tailscale-fleet",
@@ -460,7 +460,7 @@
         "name": "t3code/main/trust-clusters",
         "kind": "branch",
         "source": "fork:t3code/main/trust-clusters",
-        "pin": "fc42290c3e90ab461c9c373805df407ddc94d8a7",
+        "pin": "7c7fc11ae7852d6dcefdf8b036d71bd7ab1735c7",
         "fixup": "faa4d067648a1cf0b31b39592a098aa1f1a047bd"
       }
     ],
@@ -650,7 +650,7 @@
       },
       {
         "name": "t3code/main/fdroid-distribution",
-        "oid": "748f435ae7971c1083960f0e062a07029f2800ce",
+        "oid": "25873d15a0585c54c3f6d14ecb2b37030f8d23cd",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
@@ -712,7 +712,7 @@
       },
       {
         "name": "t3code/main/declarative-settings",
-        "oid": "4bbdd3c2072163d28e3aabdf88c0c45a310f145e",
+        "oid": "a7950f0c2f371db9248eefca30ca8d0c41ca342c",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
@@ -1112,7 +1112,7 @@
       },
       {
         "name": "t3code/main/trust-clusters",
-        "oid": "fc42290c3e90ab461c9c373805df407ddc94d8a7",
+        "oid": "7c7fc11ae7852d6dcefdf8b036d71bd7ab1735c7",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
