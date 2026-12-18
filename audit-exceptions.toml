@@ -112,9 +112,9 @@ reason = "Inherited from usage-breakdowns through usage-host-accounts, which thi
 
 [[exception]]
 entry = "t3code/main/managed-peer-links"
-missing_count = 5
-missing_sha256 = "77a060fa1cb1f975e0533fd226257bfb474c7ad38f90de202298a21ddca218bd"
-reason = "Inherited from managed-fleet through mobile-tailscale-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions."
+missing_count = 6
+missing_sha256 = "673dacd42262ff02680130f723baeebd9e1dbe53d853988873b954b955db6196"
+reason = "Inherited from managed-fleet through mobile-tailscale-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions. The trust-clusters fixup passes options?.managedFingerprint through PeerLinks.store to newSecretName so managed links keep their marker and cluster links omit it."
 
 [[exception]]
 entry = "4318"
@@ -139,3 +139,9 @@ entry = "t3code/main/sidebar-one-time-schedules"
 missing_count = 1
 missing_sha256 = "693a568ad9c4cff65e8bd1d9a3ff83fa3021f6fb12c25665af96b2c5c2fe4c66"
 reason = "patches/sidebar-one-time-schedules-environment-scope.patch passes searchConnectedEnvironmentIds instead of connectedEnvironmentIds to SidebarScheduledTasks so scheduled tasks also respect the sidebar environment scope filter."
+
+[[exception]]
+entry = "t3code/main/trust-clusters"
+missing_count = 8
+missing_sha256 = "cc546e715ba2f32a15c91f921b6961eb03d393f8a9db06da94765660ef6a998d"
+reason = "The trust-clusters fixup keeps the live runtime record in the CLI to read the fleet environment ID, derives serverRunning from its presence, and passes the override to layerPeerLinks. PeerLinks.store accepts the optional managed fingerprint from its caller. In ws.ts one Layer.provide supplies both Clusters and ClusterAccess via Layer.merge to stay within the pipe argument limit."
