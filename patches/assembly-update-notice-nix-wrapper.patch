@@ -53,7 +53,7 @@ new file mode 100644
 +++ b/nix/assembly-upstream-release.json
 @@ -0,0 +1,5 @@
 +{
-+  "commit": "6c90181c71445a92277f5c0a53d556786f01c6c0",
-+  "tag": "v0.1.17-nightly.20261218.6418",
-+  "distance": 6
++  "commit": "29d5adbaa5c5653a8d4c97bcee03359409278743",
++  "tag": "v0.1.18-nightly.20261220.6504",
++  "distance": 75
 +}

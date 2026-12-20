@@ -1,8 +1,8 @@
 diff --git a/apps/server/src/server.ts b/apps/server/src/server.ts
-index 2a5140b1b4f..562ce716d05 100644
+index aa255f44b69..094cac4a09f 100644
 --- a/apps/server/src/server.ts
 +++ b/apps/server/src/server.ts
-@@ -1048,73 +1048,75 @@ const layerMakeRoutes = Layer.mergeAll(
+@@ -1060,73 +1060,75 @@ const layerMakeRoutes = Layer.mergeAll(
    Layer.effectDiscard(
      ManagedPeerLinks.ManagedPeerLinks.pipe(Effect.flatMap((managed) => managed.start())),
    ),
@@ -140,21 +140,6 @@ index 2a5140b1b4f..562ce716d05 100644
  
  const layerMakeServer = Layer.unwrap(
    Effect.gen(function* () {
-diff --git a/apps/web/src/components/ChatView.logic.ts b/apps/web/src/components/ChatView.logic.ts
-index 576c20b5df9..d979dea1b99 100644
---- a/apps/web/src/components/ChatView.logic.ts
-+++ b/apps/web/src/components/ChatView.logic.ts
-@@ -1164,9 +1164,7 @@ export async function recoverDraftThreadAfterBootstrap(
-     return true;
-   }
- 
--  appAtomRegistry.refresh(
--    environmentThreadStateAtom(threadRef.environmentId, threadRef.threadId),
--  );
-+  appAtomRegistry.refresh(environmentThreadStateAtom(threadRef.environmentId, threadRef.threadId));
-   return false;
- }
- 
 diff --git a/apps/web/src/state/usage.ts b/apps/web/src/state/usage.ts
 index 1926c579cc0..280a7950e74 100644
 --- a/apps/web/src/state/usage.ts
